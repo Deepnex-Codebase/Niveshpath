@@ -1,0 +1,159 @@
+/* Import form specific styles */
+@import './styles/form.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Base Font Settings */
+  html {
+    font-family: 'Inter', 'Nunito', 'Arial', sans-serif;
+    scroll-behavior: smooth;
+    /* Enhanced smooth scrolling */
+    scroll-padding-top: 80px; /* Adjust for fixed headers */
+    -webkit-overflow-scrolling: touch; /* For better mobile scrolling */
+  }
+  
+  /* Smooth scrolling for all elements */
+  * {
+    scroll-margin-top: 80px; /* For scroll-to-anchor targets */
+  }
+  
+  /* Body Styles */
+  body {
+    @apply bg-background dark:bg-gray-900 text-text dark:text-dark-text transition-colors duration-300;
+    overflow-y: scroll; /* Always show scrollbar to prevent layout shifts */
+  }
+  
+  /* Modern & Youthful Theme (Current) */
+  .theme-modern h1, .theme-modern h2, .theme-modern h3, .theme-modern h4, .theme-modern h5, .theme-modern h6 {
+    @apply font-heading;
+  }
+  
+  /* Professional & Trustworthy Theme */
+  .theme-professional h1, .theme-professional h2, .theme-professional h3, .theme-professional h4, .theme-professional h5, .theme-professional h6 {
+    @apply font-heading-pro;
+  }
+  
+  .theme-professional body {
+    @apply bg-background-pro dark:bg-primary-pro text-text-pro dark:text-dark-text;
+  }
+  
+  /* Default Heading Styles */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+  
+  h1 {
+    @apply text-4xl font-bold;
+  }
+  
+  h2 {
+    @apply text-3xl font-semibold;
+  }
+  
+  h3 {
+    @apply text-2xl font-semibold;
+  }
+  
+  h4 {
+    @apply text-xl font-semibold;
+  }
+  
+  /* Paragraph Styles */
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
+
+@layer components {
+  /* Buttons - Modern & Youthful Style (Current) */
+  .btn {
+    @apply bg-secondary text-white py-3 px-5 rounded-lg font-semibold transition duration-300 hover:bg-[#009960] focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-opacity-50 disabled:opacity-60 disabled:cursor-not-allowed shadow-sm hover:shadow-md;
+  }
+  
+  /* Buttons - Professional & Trustworthy Style */
+  .btn-pro {
+    @apply bg-secondary-pro text-white py-3 px-5 rounded-md font-semibold transition duration-300 hover:bg-[#23958C] focus:outline-none focus:ring-2 focus:ring-secondary-pro focus:ring-opacity-50 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 py-3 px-5 rounded-md font-semibold transition duration-300 hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-secondary text-secondary dark:text-accent py-3 px-5 rounded-md font-semibold transition duration-300 hover:bg-secondary hover:text-white dark:hover:bg-accent focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-opacity-50;
+  }
+  
+  /* Cards - Modern & Youthful Style (Current) */
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-lg shadow-card p-6 border border-gray-100 dark:border-gray-800 transition-all duration-300 hover:shadow-card-hover;
+  }
+  
+  /* Cards - Professional & Trustworthy Style */
+  .card-pro {
+    @apply bg-white dark:bg-[#1E2A38] rounded-lg shadow-card p-6 border border-gray-100 dark:border-gray-800 transition-all duration-300 hover:shadow-card-hover;
+  }
+  
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg rounded-lg p-6 border border-white border-opacity-20 transition-all duration-300;
+  }
+  
+  /* Form Elements */
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary dark:focus:ring-accent dark:focus:border-accent bg-light-input dark:bg-dark-input text-text dark:text-dark-text transition-all duration-200 shadow-sm hover:border-gray-400 dark:hover:border-gray-600 hover:shadow-md;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2;
+  }
+  
+  /* Navigation */
+  .nav-link {
+    @apply text-gray-700 dark:text-gray-300 hover:text-secondary dark:hover:text-accent transition-colors duration-200 px-3 py-2 rounded-md text-sm font-medium;
+  }
+  
+  .nav-link-hover {
+    @apply relative overflow-hidden;
+  }
+  
+  .nav-link-hover::after {
+    @apply content-[""] absolute bottom-0 left-0 w-0 h-0.5 bg-secondary dark:bg-accent transition-all duration-300;
+  }
+  
+  .nav-link-hover:hover::after {
+    @apply w-full;
+  }
+  
+  .nav-link-active {
+    @apply text-secondary dark:text-accent font-medium;
+  }
+  
+  .app-header {
+    @apply bg-white dark:bg-gray-900 shadow-md sticky top-0 z-10 transition-colors duration-300;
+  }
+  
+  /* Page Container and Content Container */
+  .page-container {
+    @apply w-full min-h-screen flex flex-col bg-background dark:bg-gray-900;
+  }
+  
+  .content-container {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow;
+  }
+}
+
+/* Dark mode styles */
+.dark-mode .card {
+  @apply bg-gray-900 text-dark-text;
+}
+
+.dark-mode .app-header {
+  @apply bg-gray-900 text-dark-text;
+}
+
+.dark-mode .input-field {
+    @apply bg-dark-input border-gray-700 text-dark-text;
+  }
